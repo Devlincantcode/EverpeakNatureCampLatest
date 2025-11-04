@@ -1,0 +1,313 @@
+:root {
+    --bg-white: #ffffff;
+    --bg-light: #f8fdf8;
+    --text-dark: #2d4a2d;
+    --accent-green: #4CAF50;
+    --accent-green-dark: #2E7D32;
+    --accent-hover: #66BB6A;
+    --border-light: rgba(76, 175, 80, 0.2);
+}
+
+body, h1, h2, p {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #2d4a2d;
+}
+
+body {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+      radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(139, 195, 74, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h1 {
+  font-size: 1.8em;
+  margin-bottom: 5px;
+  color: #2E7D32;
+  font-weight: 700;
+}
+
+.header h2 {
+  font-size: 1.2em;
+  font-weight: normal;
+  color: #4CAF50;
+}
+
+.promo-container {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fdf8 100%);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 
+      0 10px 30px rgba(76, 175, 80, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #E8F5E8;
+  position: relative;
+  z-index: 1;
+}
+
+.promo-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A, #4CAF50);
+  border-radius: 20px 20px 0 0;
+}
+
+.promo-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(76, 175, 80, 0.2);
+}
+
+.promo-title {
+  color: #2E7D32;
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 40px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.promo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.promo-group h3 {
+  text-align: center;
+  font-size: 1.1em;
+  margin-bottom: 5px;
+  color: #2E7D32;
+  font-weight: bold;
+}
+
+.price-box {
+  padding: 25px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #E8F5E8 0%, #F1F8E9 100%);
+  box-shadow: 4px 4px 15px rgba(76, 175, 80, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #C8E6C9;
+}
+
+.price-box:hover {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 20px rgba(76, 175, 80, 0.2);
+}
+
+.price-box h4 {
+  font-size: 1.4em;
+  margin-bottom: 10px;
+  color: #2E7D32;
+}
+
+.time-range {
+  font-size: 0.9em;
+  color: #4CAF50;
+  margin-bottom: 10px;
+}
+
+.price-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 0.9em;
+  margin-bottom: 2px;
+}
+
+.promo-price {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.promo-price span {
+  font-size: 0.6em;
+  vertical-align: super;
+}
+
+.guest-limit {
+  font-size: 0.9em;
+  color: #666;
+  margin-top: 10px;
+}
+
+.book-now-container {
+  text-align: center;
+  margin-top: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.book-now-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  color: white;
+  border: none;
+  padding: 12px 35px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+  border: 2px solid #4CAF50;
+  margin: 0 10px;
+}
+
+.book-now-btn:hover {
+  background: linear-gradient(135deg, #66BB6A 0%, #4CAF50 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(76, 175, 80, 0.6);
+  color: white;
+}
+
+/* === Updated Popup (matches homepage) === */
+.promo-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+  z-index: 1000;
+}
+
+.popup-box {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fdf8 100%);
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(76, 175, 80, 0.3);
+  animation: scaleUp 0.4s ease;
+  position: relative;
+  border: 2px solid #4CAF50;
+}
+
+.popup-box h2 {
+  color: #2E7D32;
+  margin-bottom: 10px;
+  font-size: 1.8em;
+}
+
+.popup-box p {
+  color: #4CAF50;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.2em;
+  cursor: pointer;
+  color: #4CAF50;
+  transition: color 0.3s;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #2E7D32;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes scaleUp {
+  from {transform: scale(0.85); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+@media (max-width: 650px) {
+  .deals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-container {
+    padding: 20px;
+  }
+
+  .promo-title {
+    font-size: 1.5em;
+  }
+
+  .promo-group h3 {
+    margin-top: 15px;
+  }
+
+  .book-now-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .book-now-btn {
+    width: 100%;
+    margin: 5px 0;
+  }
+}

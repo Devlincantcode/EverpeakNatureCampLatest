@@ -17,32 +17,54 @@ $default_prices = [
     'weekend_wholeday_promo' => '12,600.00'
 ];
 
+// Initialize with default values first
+foreach ($default_prices as $key => $default_value) {
+    $content[$key] = $default_value;
+}
+
 try {
     require_once 'config/database.php';
     $db = new Database();
     $pdo = $db->getConnection();
     
-    // Fetch all website content
-    $stmt = $pdo->query("SELECT content_key, content_value FROM website_content");
-    $website_content = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    // Temporary debug - check database connection
+    echo "<!-- DEBUG: Database connected successfully -->";
+    echo "<!-- DEBUG: Table exists: " . ($pdo->query("SHOW TABLES LIKE 'website_content'")->rowCount() > 0 ? 'YES' : 'NO') . " -->";
     
-    // Use database values if they exist, otherwise use defaults
-    foreach ($default_prices as $key => $default_value) {
-        $content[$key] = isset($website_content[$key]) ? $website_content[$key] : $default_value;
+    // Check if table exists
+    $tableExists = $pdo->query("SHOW TABLES LIKE 'website_content'")->rowCount() > 0;
+    
+    if ($tableExists) {
+        // Fetch all website content
+        $stmt = $pdo->query("SELECT content_key, content_value FROM website_content");
+        
+        if ($stmt) {
+            $website_content = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+            
+            // DEBUG: Check what we got from database
+            echo "<!-- DEBUG: Database content -->";
+            foreach ($website_content as $key => $value) {
+                echo "<!-- DB: $key: $value -->";
+            }
+            
+            // Update content with database values
+            foreach ($website_content as $key => $value) {
+                if (array_key_exists($key, $content)) {
+                    $content[$key] = $value;
+                }
+            }
+        }
     }
     
 } catch (Exception $e) {
-    // If there's an error, use default values
-    foreach ($default_prices as $key => $default_value) {
-        $content[$key] = $default_value;
-    }
     error_log("Prices.php database error: " . $e->getMessage());
+    echo "<!-- DEBUG: Database error: " . $e->getMessage() . " -->";
 }
 
 // DEBUG: Show what prices are being used
-echo "<!-- DEBUG: Using prices -->";
+echo "<!-- DEBUG: Final content being used -->";
 foreach ($content as $key => $value) {
-    echo "<!-- $key: $value -->";
+    echo "<!-- FINAL: $key: $value -->";
 }
 ?>
 <!DOCTYPE html>
